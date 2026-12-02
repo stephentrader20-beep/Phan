@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 26.2.7.3 (Linux)"/>
+	<meta name="created" content="00:00:00"/>
+	<meta name="changed" content="00:00:00"/>
+	<style type="text/css">
+		@page { size: 8.5in 11in; margin: 0.79in }
+		p { margin-bottom: 0.1in; line-height: 115%; background: transparent }
+		pre { background: transparent }
+		pre.western { font-family: "Liberation Mono", monospace; font-size: 10pt }
+		pre.cjk { font-family: "Noto Sans Mono CJK SC", monospace; font-size: 10pt }
+		pre.ctl { font-family: "Liberation Mono", monospace; font-size: 10pt }
+	</style>
+</head>
+<body lang="en-US" link="#000080" vlink="#800000" dir="ltr"><pre class="western">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover&quot; /&gt;
+  &lt;meta name=&quot;theme-color&quot; content=&quot;#181A20&quot; /&gt;
+  &lt;meta name=&quot;apple-mobile-web-app-capable&quot; content=&quot;yes&quot; /&gt;
+  &lt;meta name=&quot;apple-mobile-web-app-status-bar-style&quot; content=&quot;black-translucent&quot; /&gt;
+  &lt;link rel=&quot;manifest&quot; href=&quot;manifest.json&quot; /&gt;
+  &lt;title&gt;USDT&lt;/title&gt;
+  &lt;style&gt;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #181A20;
+      color: #EAECEF;
+      padding-bottom: 90px;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 14px 16px;
+      padding-top: max(14px, env(safe-area-inset-top));
+    }
+
+    .back-btn {
+      position: absolute;
+      left: 16px;
+      font-size: 22px;
+      color: #EAECEF;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .coin-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .usdt-icon {
+      width: 24px;
+      height: 24px;
+      background-color: #26A17B;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .container {
+      padding: 0 16px;
+    }
+
+    /* Balance Section */
+    .balance-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #B7BDC6;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .balance-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 6px;
+      margin-bottom: 24px;
+    }
+
+    .balance-main {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .balance-sub {
+      font-size: 14px;
+      color: #848E9C;
+    }
+
+    /* Section Titles */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #EAECEF;
+    }
+
+    .chevron {
+      color: #848E9C;
+      font-size: 18px;
+    }
+
+    /* Asignación */
+    .allocation-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #2B3139;
+    }
+
+    .alloc-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid #3861FB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      color: #EAECEF;
+    }
+
+    .alloc-name {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .alloc-right {
+      text-align: right;
+    }
+
+    .alloc-val {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .alloc-usd {
+      font-size: 12px;
+      color: #848E9C;
+      margin-top: 2px;
+    }
+
+    /* Spot Cards */
+    .spot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .spot-card {
+      background-color: #202630;
+      border-radius: 10px;
+      padding: 12px 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hot-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background-color: #3D3520;
+      color: #FCD535;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-bottom-left-radius: 6px;
+    }
+
+    .pair {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .pair span {
+      color: #848E9C;
+      font-weight: 400;
+      font-size: 11px;
+    }
+
+    .spot-price {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .spot-change {
+      font-size: 12px;
+      color: #F6465D;
+    }
+
+    /* Recomendado */
+    .rec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .rec-card {
+      background-color: #202630;
+      border-radius: 10px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 125px;
+    }
+
+    .rec-icon {
+      width: 28px;
+      height: 28px;
+      background-color: #2B3139;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .rec-text {
+      font-size: 13px;
+      line-height: 1.35;
+      color: #EAECEF;
+      margin-bottom: 12px;
+    }
+
+    .rec-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FCD535;
+    }
+
+    /* Historial */
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid #22262E;
+    }
+
+    .tx-type {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .tx-sub {
+      font-size: 12px;
+      color: #848E9C;
+      margin-bottom: 4px;
+    }
+
+    .tx-date {
+      font-size: 12px;
+      color: #848E9C;
+    }
+
+    .tx-amount {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .tx-pos { color: #0ECB81; }
+    .tx-neg { color: #F6465D; }
+
+    /* Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #181A20;
+      padding: 12px 16px;
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      border-top: 1px solid #22262E;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 12px 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: #FCD535;
+      color: #181A20;
+    }
+
+    .btn-secondary {
+      background-color: #2B3139;
+      color: #EAECEF;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;!-- Header --&gt;
+  &lt;div class=&quot;header&quot;&gt;
+    &lt;button class=&quot;back-btn&quot; onclick=&quot;history.back()&quot;&gt;←&lt;/button&gt;
+    &lt;div class=&quot;coin-title&quot;&gt;
+      &lt;div class=&quot;usdt-icon&quot;&gt;₮&lt;/div&gt;
+      &lt;span&gt;USDT&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;!-- Valor total estimado --&gt;
+    &lt;div class=&quot;balance-label&quot;&gt;
+      &lt;span&gt;Valor total estimado&lt;/span&gt;
+      &lt;span&gt;👁&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;balance-row&quot;&gt;
+      &lt;div class=&quot;balance-main&quot; id=&quot;main-balance&quot;&gt;21,00&lt;/div&gt;
+      &lt;div class=&quot;balance-sub&quot; id=&quot;sub-balance&quot;&gt;≈ $21,00&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Asignación --&gt;
+    &lt;div class=&quot;section-header&quot;&gt;
+      &lt;div class=&quot;section-title&quot;&gt;Asignación&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;allocation-row&quot;&gt;
+      &lt;div class=&quot;alloc-left&quot;&gt;
+        &lt;div class=&quot;ring&quot;&gt;100%&lt;/div&gt;
+        &lt;div class=&quot;alloc-name&quot;&gt;Cuenta spot&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;alloc-right&quot;&gt;
+        &lt;div class=&quot;alloc-val&quot; id=&quot;spot-balance&quot;&gt;21,00&lt;/div&gt;
+        &lt;div class=&quot;alloc-usd&quot; id=&quot;spot-usd&quot;&gt;≈ $21,00&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Spot --&gt;
+    &lt;div class=&quot;section-header&quot;&gt;
+      &lt;div class=&quot;section-title&quot;&gt;Spot&lt;/div&gt;
+      &lt;div class=&quot;chevron&quot;&gt;›&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;spot-grid&quot;&gt;
+      &lt;div class=&quot;spot-card&quot;&gt;
+        &lt;div class=&quot;hot-badge&quot;&gt;Hot&lt;/div&gt;
+        &lt;div class=&quot;pair&quot;&gt;ETH&lt;span&gt;/USDT&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;spot-price&quot;&gt;1.679,29&lt;/div&gt;
+        &lt;div class=&quot;spot-change&quot;&gt;-1,32%&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;spot-card&quot;&gt;
+        &lt;div class=&quot;pair&quot;&gt;USDT&lt;span&gt;/USD&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;spot-price&quot;&gt;0,99894&lt;/div&gt;
+        &lt;div class=&quot;spot-change&quot;&gt;-0,01%&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;spot-card&quot;&gt;
+        &lt;div class=&quot;pair&quot;&gt;BTC&lt;span&gt;/USDT&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;spot-price&quot;&gt;59.874,15&lt;/div&gt;
+        &lt;div class=&quot;spot-change&quot;&gt;-1,29%&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Recomendado --&gt;
+    &lt;div class=&quot;section-header&quot;&gt;
+      &lt;div class=&quot;section-title&quot;&gt;Recomendado&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;rec-grid&quot;&gt;
+      &lt;div class=&quot;rec-card&quot;&gt;
+        &lt;div&gt;
+          &lt;div class=&quot;rec-icon&quot;&gt;💰&lt;/div&gt;
+          &lt;div class=&quot;rec-text&quot;&gt;Gana una APR en USDT de hasta 4,92%&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;rec-link&quot;&gt;Ganar&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;rec-card&quot;&gt;
+        &lt;div&gt;
+          &lt;div class=&quot;rec-icon&quot;&gt;🔄&lt;/div&gt;
+          &lt;div class=&quot;rec-text&quot;&gt;Convierte USDT a otra cripto&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;rec-link&quot;&gt;Convertir&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Historial --&gt;
+    &lt;div class=&quot;section-header&quot;&gt;
+      &lt;div class=&quot;section-title&quot;&gt;Historial&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;historial-list&quot;&gt;
+      &lt;div class=&quot;tx-item&quot;&gt;
+        &lt;div&gt;
+          &lt;div class=&quot;tx-type&quot;&gt;Deposit&lt;/div&gt;
+          &lt;div class=&quot;tx-sub&quot;&gt;Crypto&lt;/div&gt;
+          &lt;div class=&quot;tx-date&quot;&gt;2026-12-02 09:00:00&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;tx-amount tx-pos&quot;&gt;+21,00&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Barra Inferior --&gt;
+  &lt;div class=&quot;bottom-bar&quot;&gt;
+    &lt;button class=&quot;btn btn-primary&quot;&gt;Agregar USDT&lt;/button&gt;
+    &lt;button class=&quot;btn btn-secondary&quot;&gt;Enviar&lt;/button&gt;
+    &lt;button class=&quot;btn btn-secondary&quot;&gt;Transferir&lt;/button&gt;
+  &lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</body>
+</html>
